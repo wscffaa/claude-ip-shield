@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "firewall": "LuLu",
+  "minVersion": "4.6.0",
+  "purpose": "reference-rule-spec-and-audit-baseline",
+  "importNote": "Reference specification and audit baseline only. LuLu v4.6.0 native Import/Export uses NSKeyedArchiver binary data rather than this JSON format; configure these rules through the LuLu UI and verify active rules with audit_claude_ip.sh.",
+  "preferences": {
+    "disabled": false,
+    "passiveMode": true,
+    "passiveModeAction": 0,
+    "passiveModeRules": 0,
+    "allowLocalHost": false
+  },
+  "teamId": "Q6L2SF6YDW",
+  "rules": [
+    {
+      "key": "com.anthropic.claudefordesktop",
+      "matchType": "signingIdentifier",
+      "teamId": "Q6L2SF6YDW",
+      "entries": [
+        { "endpointAddr": "127.0.0.1", "endpointPort": "17896", "action": "allow" },
+        { "endpointAddr": "*", "endpointPort": "*", "action": "block" }
+      ]
+    },
+    {
+      "key": "com.anthropic.claudefordesktop.helper",
+      "matchType": "signingIdentifier",
+      "teamId": "Q6L2SF6YDW",
+      "entries": [
+        { "endpointAddr": "127.0.0.1", "endpointPort": "17896", "action": "allow" },
+        { "endpointAddr": "*", "endpointPort": "*", "action": "block" }
+      ]
+    },
+    {
+      "key": "com.anthropic.claude-code",
+      "matchType": "signingIdentifier",
+      "teamId": "Q6L2SF6YDW",
+      "entries": [
+        { "endpointAddr": "127.0.0.1", "endpointPort": "17896", "action": "allow" },
+        { "endpointAddr": "*", "endpointPort": "*", "action": "block" }
+      ]
+    },
+    {
+      "key": "ShipIt",
+      "matchType": "signingIdentifier",
+      "teamId": "Q6L2SF6YDW",
+      "note": "Verified via codesign -dv --verbose=4 on Claude Desktop's embedded Squirrel ShipIt binary.",
+      "entries": [
+        { "endpointAddr": "127.0.0.1", "endpointPort": "17896", "action": "block" },
+        { "endpointAddr": "*", "endpointPort": "*", "action": "block" }
+      ]
+    },
+    {
+      "key": "chrome_crashpad_handler",
+      "matchType": "signingIdentifier",
+      "teamId": "Q6L2SF6YDW",
+      "note": "Verified via codesign -dv --verbose=4 on Claude Desktop's embedded Chromium crashpad binary.",
+      "entries": [
+        { "endpointAddr": "127.0.0.1", "endpointPort": "17896", "action": "block" },
+        { "endpointAddr": "*", "endpointPort": "*", "action": "block" }
+      ]
+    },
+    {
+      "key": "/Applications/Claude.app/*",
+      "matchType": "directory",
+      "note": "Block-only catch-all. NEVER add 127.0.0.1:17896 allow here, because LuLu merges directory and signing rules and prioritizes exact-endpoint allow over wildcard block on ShipIt and chrome_crashpad_handler.",
+      "entries": [
+        { "endpointAddr": "*", "endpointPort": "*", "action": "block" }
+      ]
+    },
+    {
+      "key": "<HOME>/Library/Application Support/Claude/claude-code/*",
+      "matchType": "directory",
+      "note": "Block-only catch-all (replace <HOME> with $HOME in LuLu UI). Prevents unsigned or unexpected helper binaries under the Claude Code data directory from bypassing per-identifier rules.",
+      "entries": [
+        { "endpointAddr": "*", "endpointPort": "*", "action": "block" }
+      ]
+    }
+  ]
+}

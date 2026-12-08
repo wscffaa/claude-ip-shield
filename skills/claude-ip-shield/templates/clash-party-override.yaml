@@ -1,0 +1,52 @@
+# Clash Party v2.0.5+ YAML Override Template for claude-ip-shield
+#
+# Uses Clash Party's native deepMerge array-prepend syntax (+listeners,
+# +proxy-groups, +rules) so existing profile entries are preserved rather than
+# overwritten. For idempotent deduplication and placeholder/node validation,
+# prefer clash-party-override.js as your primary Clash Party Override.
+#
+# Replace <YOUR_CLAUDE_FAIL_CLOSED_GROUP> and <YOUR_CLEAN_RESIDENTIAL_NODE_*>
+# with your actual group and clean supported-region proxy node names.
+# Ensure your profile does not already define a listener on port 17896 or a
+# proxy-group with the same name.
+# IMPORTANT: The fail-closed fallback group MUST end with REJECT (never DIRECT).
+
++listeners:
+  - name: claude-only
+    type: mixed
+    port: 17896
+    listen: 127.0.0.1
+    udp: false
+    proxy: "<YOUR_CLAUDE_FAIL_CLOSED_GROUP>"
+
++proxy-groups:
+  - name: "<YOUR_CLAUDE_FAIL_CLOSED_GROUP>"
+    type: fallback
+    url: "https://api.anthropic.com/v1/models"
+    interval: 120
+    # Honored on mihomo builds supporting empty-fallback
+    empty-fallback: REJECT
+    proxies:
+      - "<YOUR_CLEAN_RESIDENTIAL_NODE_1>"
+      - "<YOUR_CLEAN_RESIDENTIAL_NODE_2>"
+      - REJECT
+
++rules:
+  # 1. Block UDP/443 (QUIC) from Claude.app to prevent HTTP/3 bypass
+  - AND,((PROCESS-NAME,Claude),(NETWORK,UDP),(DST-PORT,443)),REJECT
+  # 2. Route Claude Desktop, Helper, Homebrew arm64 claude.exe, and embedded CLI
+  - PROCESS-NAME,Claude,<YOUR_CLAUDE_FAIL_CLOSED_GROUP>
+  - PROCESS-NAME,Claude Helper,<YOUR_CLAUDE_FAIL_CLOSED_GROUP>
+  - PROCESS-NAME,claude,<YOUR_CLAUDE_FAIL_CLOSED_GROUP>
+  - PROCESS-NAME,claude.exe,<YOUR_CLAUDE_FAIL_CLOSED_GROUP>
+  - PROCESS-PATH-REGEX,.*/Claude/claude-code/.*,<YOUR_CLAUDE_FAIL_CLOSED_GROUP>
+  # 3. Route Anthropic 6 core domains
+  - DOMAIN-SUFFIX,anthropic.com,<YOUR_CLAUDE_FAIL_CLOSED_GROUP>
+  - DOMAIN-SUFFIX,claude.ai,<YOUR_CLAUDE_FAIL_CLOSED_GROUP>
+  - DOMAIN-SUFFIX,claude.com,<YOUR_CLAUDE_FAIL_CLOSED_GROUP>
+  - DOMAIN-SUFFIX,claudeusercontent.com,<YOUR_CLAUDE_FAIL_CLOSED_GROUP>
+  - DOMAIN-SUFFIX,claudemcpclient.com,<YOUR_CLAUDE_FAIL_CLOSED_GROUP>
+  - DOMAIN-SUFFIX,claudemcpcontent.com,<YOUR_CLAUDE_FAIL_CLOSED_GROUP>
+  # 4. Route WebRTC STUN ports through the fail-closed group
+  - DST-PORT,3478,<YOUR_CLAUDE_FAIL_CLOSED_GROUP>
+  - DST-PORT,19302,<YOUR_CLAUDE_FAIL_CLOSED_GROUP>

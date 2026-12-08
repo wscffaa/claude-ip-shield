@@ -1,0 +1,43 @@
+name: Skill & Audit Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-skill:
+    name: Audit script, templates & unit tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '22'
+
+      - name: Syntax-check audit script and JS override
+        run: |
+          bash -n skills/claude-ip-shield/scripts/audit_claude_ip.sh
+          node --check skills/claude-ip-shield/templates/clash-party-override.js
+
+      - name: Run ShellCheck on Ubuntu runner
+        if: runner.os == 'Linux'
+        run: shellcheck skills/claude-ip-shield/scripts/audit_claude_ip.sh
+
+      - name: Run Python unit test suite
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py' -v
