@@ -1,0 +1,28 @@
+name: Feature request
+description: Propose an improvement for claude-ip-shield (macOS Only)
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        `claude-ip-shield` focuses on macOS + Clash Party + LuLu v4.6.0+ passive mode + read-only auditing.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Motivation
+      description: What real leak vector, usability gap, or audit limitation does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the expected behavior and how it preserves fail-closed safety.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Optional alternatives or workarounds you already tried.

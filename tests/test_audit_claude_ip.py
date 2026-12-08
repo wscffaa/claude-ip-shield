@@ -749,6 +749,21 @@ assert.deepStrictEqual(twice['proxy-groups'].find(g => g.name === 'Claude-Shield
         width, height = struct.unpack(">II", header[16:24])
         self.assertEqual((width, height), (1280, 640), f"Expected 1280x640, got {width}x{height}")
 
+    def test_flagship_visual_assets_present_and_non_empty(self):
+        assets_dir = REPO_ROOT / ".github" / "assets"
+        for name in (
+            "hero-dark.svg",
+            "hero-light.svg",
+            "architecture-dark.svg",
+            "architecture-light.svg",
+            "audit-demo.gif",
+        ):
+            asset = assets_dir / name
+            self.assertTrue(asset.is_file(), f"Missing visual asset: .github/assets/{name}")
+            self.assertGreater(asset.stat().st_size, 0, f"Empty visual asset: .github/assets/{name}")
+        gif_header = (assets_dir / "audit-demo.gif").read_bytes()[:6]
+        self.assertIn(gif_header, (b"GIF87a", b"GIF89a"), "audit-demo.gif missing valid GIF header")
+
 
 if __name__ == "__main__":
     unittest.main()

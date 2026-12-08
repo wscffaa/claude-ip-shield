@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="200" viewBox="0 0 920 200">
+  <defs>
+    <linearGradient id="shieldDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="pillBorderDark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Centered lockup: shield emblem + wordmark + macOS Only pill -->
+  <!-- Shield-lock emblem -->
+  <g transform="translate(116, 40)">
+    <rect x="0" y="0" width="68" height="68" rx="18" fill="#161B22" fill-opacity="0.88" stroke="url(#shieldDark)" stroke-width="1.6"/>
+    <path d="M34 13 L53 20.5 V34.5 C53 46.8 44.8 56.5 34 60 C23.2 56.5 15 46.8 15 34.5 V20.5 Z" fill="none" stroke="url(#shieldDark)" stroke-width="2.8" stroke-linejoin="round"/>
+    <rect x="27.5" y="33.5" width="13" height="10.5" rx="2.2" fill="url(#shieldDark)"/>
+    <path d="M30 33.5 V29.8 C30 27.6 31.8 25.8 34 25.8 C36.2 25.8 38 27.6 38 29.8 V33.5" fill="none" stroke="url(#shieldDark)" stroke-width="2.3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Bold Wordmark -->
+  <text x="204" y="92" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="56" font-weight="700" letter-spacing="-1.2">claude-ip-shield</text>
+
+  <!-- Sleek macOS Only monospace pill -->
+  <g transform="translate(656, 56)">
+    <rect x="0" y="0" width="144" height="36" rx="18" fill="#064E3B" fill-opacity="0.52" stroke="url(#pillBorderDark)" stroke-width="1.3"/>
+    <circle cx="20" cy="18" r="4.5" fill="#34D399"/>
+    <text x="34" y="23" fill="#A7F3D0" font-family="'SF Mono', ui-monospace, Menlo, Monaco, monospace" font-size="14.5" font-weight="600" letter-spacing="0.3">macOS Only</text>
+  </g>
+
+  <!-- Subtle accent divider -->
+  <rect x="424" y="128" width="72" height="3" rx="1.5" fill="url(#shieldDark)"/>
+
+  <!-- Refined tagline -->
+  <text x="460" y="164" text-anchor="middle" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="400">Four-layer fail-closed IP leak shield for Claude Desktop &amp; Claude Code CLI</text>
+</svg>

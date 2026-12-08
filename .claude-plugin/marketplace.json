@@ -1,0 +1,42 @@
+{
+  "name": "claude-ip-shield",
+  "owner": {
+    "name": "wscffaa",
+    "email": "wscffaa@users.noreply.github.com"
+  },
+  "metadata": {
+    "description": "macOS Only four-layer fail-closed IP leak shield for Claude Desktop and Claude Code CLI (Clash Party + LuLu v4.6+ passive mode).",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "ip-shield",
+      "description": "macOS Only four-layer fail-closed IP leak shield for Claude Desktop and Claude Code CLI using Clash Party (127.0.0.1:17896 -> REJECT), ~/.claude/settings.json proxy pinning, and LuLu v4.6+ passive mode.",
+      "version": "1.0.0",
+      "author": {
+        "name": "wscffaa",
+        "email": "wscffaa@users.noreply.github.com"
+      },
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/claude-ip-shield"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/wscffaa/claude-ip-shield",
+      "repository": "https://github.com/wscffaa/claude-ip-shield",
+      "keywords": [
+        "claude",
+        "claude-code",
+        "claude-desktop",
+        "macos",
+        "clash-party",
+        "lulu",
+        "ip-leak",
+        "fail-closed",
+        "privacy",
+        "security"
+      ]
+    }
+  ]
+}

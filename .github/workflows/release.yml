@@ -1,0 +1,120 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify release artifacts
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '22'
+
+      - name: Syntax, ShellCheck, and unit tests
+        run: |
+          bash -n skills/claude-ip-shield/scripts/audit_claude_ip.sh
+          shellcheck skills/claude-ip-shield/scripts/audit_claude_ip.sh
+          node --check skills/claude-ip-shield/templates/clash-party-override.js
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py' -v
+
+  publish:
+    name: Publish GitHub Release
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Verify remote tag matches checked-out commit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+          EXPECTED_SHA: ${{ github.sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          REF_JSON="$(gh api "repos/${REPO}/git/ref/tags/${TAG}")"
+          OBJ_TYPE="$(printf '%s' "$REF_JSON" | python3 -c 'import json,sys; print(json.load(sys.stdin)["object"]["type"])')"
+          OBJ_SHA="$(printf '%s' "$REF_JSON" | python3 -c 'import json,sys; print(json.load(sys.stdin)["object"]["sha"])')"
+          DEPTH=0
+          while [[ "$OBJ_TYPE" == "tag" ]]; do
+            DEPTH=$((DEPTH + 1))
+            if [[ "$DEPTH" -gt 5 ]]; then
+              echo "error: tag ${TAG} exceeds maximum annotated tag indirection depth (5)" >&2
+              exit 1
+            fi
+            TAG_JSON="$(gh api "repos/${REPO}/git/tags/${OBJ_SHA}")"
+            OBJ_TYPE="$(printf '%s' "$TAG_JSON" | python3 -c 'import json,sys; print(json.load(sys.stdin)["object"]["type"])')"
+            OBJ_SHA="$(printf '%s' "$TAG_JSON" | python3 -c 'import json,sys; print(json.load(sys.stdin)["object"]["sha"])')"
+          done
+          if [[ "$OBJ_TYPE" != "commit" ]]; then
+            echo "error: unexpected tag object type '${OBJ_TYPE}' for ${TAG}" >&2
+            exit 1
+          fi
+          REMOTE_TAG_SHA="$OBJ_SHA"
+          if [[ -z "$REMOTE_TAG_SHA" || "$REMOTE_TAG_SHA" != "$EXPECTED_SHA" ]]; then
+            echo "error: remote tag ${TAG} (${REMOTE_TAG_SHA:-missing}) does not match checked-out commit ${EXPECTED_SHA}" >&2
+            exit 1
+          fi
+          echo "Verified tag ${TAG} -> ${REMOTE_TAG_SHA}"
+
+      - name: Generate SHA256SUMS for skills/claude-ip-shield
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd skills/claude-ip-shield && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum) > SHA256SUMS.txt
+          if [[ ! -s SHA256SUMS.txt ]]; then
+            echo "error: generated SHA256SUMS.txt is empty" >&2
+            exit 1
+          fi
+          cat SHA256SUMS.txt
+
+      - name: Create or verify GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            EXISTING_ASSET="$(gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fx 'SHA256SUMS.txt' || true)"
+            if [[ -n "$EXISTING_ASSET" ]]; then
+              TMP_DIR="$(mktemp -d)"
+              trap 'rm -rf "$TMP_DIR"' EXIT
+              gh release download "$TAG" --pattern 'SHA256SUMS.txt' --dir "$TMP_DIR"
+              if cmp -s "$TMP_DIR/SHA256SUMS.txt" SHA256SUMS.txt; then
+                echo "Release $TAG already has identical SHA256SUMS.txt"
+              else
+                echo "error: existing release $TAG has a different SHA256SUMS.txt; refusing to overwrite" >&2
+                exit 1
+              fi
+            else
+              gh release upload "$TAG" SHA256SUMS.txt
+            fi
+          else
+            gh release create "$TAG" SHA256SUMS.txt --verify-tag --title "$TAG" --generate-notes
+          fi

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability Report (Private)
+    url: https://github.com/wscffaa/claude-ip-shield/security/advisories/new
+    about: Privately report security, firewall-bypass, or credential-sanitization vulnerabilities.
+  - name: Questions, Safety & Troubleshooting FAQ
+    url: https://github.com/wscffaa/claude-ip-shield#faq-safety--troubleshooting
+    about: Check setup guidance, exit codes, and common macOS Clash Party + LuLu troubleshooting answers.

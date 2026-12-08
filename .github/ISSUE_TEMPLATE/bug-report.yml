@@ -1,0 +1,55 @@
+name: Bug report
+description: Report a bug in claude-ip-shield (macOS Only)
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug. Do NOT paste personal IP addresses, API keys, proxy passwords, or subscription URLs.
+        For security vulnerabilities, use GitHub Security Advisories instead of a public Issue.
+  - type: dropdown
+    id: macos_version
+    attributes:
+      label: macOS Version
+      options:
+        - macOS 15 (Sequoia)
+        - macOS 14 (Sonoma)
+        - macOS 13 (Ventura)
+        - Other macOS release
+    validations:
+      required: true
+  - type: input
+    id: clash_party_version
+    attributes:
+      label: Clash Party Version
+      placeholder: "e.g. 2.0.5"
+    validations:
+      required: true
+  - type: input
+    id: lulu_version
+    attributes:
+      label: LuLu Firewall Version
+      placeholder: "e.g. 4.6.0"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear summary of the issue and steps to reproduce.
+    validations:
+      required: true
+  - type: textarea
+    id: audit_output
+    attributes:
+      label: Sanitized audit output (--offline --json)
+      description: Output of `./skills/claude-ip-shield/scripts/audit_claude_ip.sh --offline --json`
+      render: json
+  - type: checkboxes
+    id: privacy_check
+    attributes:
+      label: Privacy & Safety Confirmation
+      options:
+        - label: I confirmed this report contains no API keys, proxy credentials, subscription URLs, or personal IP addresses.
+          required: true

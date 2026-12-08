@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440">
+  <defs>
+    <marker id="arrowCyanD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrowGreenD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrowRoseD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#FB7185"/>
+    </marker>
+  </defs>
+
+  <!-- GitHub Dark Canvas -->
+  <rect width="960" height="440" rx="14" fill="#0D1117" stroke="#30363D" stroke-width="1.2"/>
+
+  <!-- Header -->
+  <text x="28" y="34" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, monospace" font-size="12.5" font-weight="600" letter-spacing="1.4">FOUR-LAYER FAIL-CLOSED ARCHITECTURE · MACOS ONLY</text>
+
+  <!-- LEFT COLUMN: Claude Apps + Blocked Helpers -->
+  <g transform="translate(28, 56)">
+    <rect x="0" y="0" width="212" height="122" rx="12" fill="#161B22" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.3"/>
+    <text x="16" y="28" fill="#38BDF8" font-family="'SF Mono', ui-monospace, Menlo, Monaco, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">CLAUDE APPS</text>
+    <text x="16" y="56" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Claude Desktop</text>
+    <text x="16" y="78" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, monospace" font-size="11.5">+ Claude Helper</text>
+    <text x="16" y="103" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Claude Code CLI</text>
+  </g>
+
+  <g transform="translate(28, 204)">
+    <rect x="0" y="0" width="212" height="110" rx="12" fill="#161B22" stroke="#FB7185" stroke-opacity="0.55" stroke-width="1.3" stroke-dasharray="5 3"/>
+    <text x="16" y="28" fill="#FB7185" font-family="'SF Mono', ui-monospace, Menlo, Monaco, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">BLOCKED HELPERS</text>
+    <text x="16" y="56" fill="#E6EDF3" font-family="'SF Mono', ui-monospace, Menlo, Monaco, monospace" font-size="13.5" font-weight="600">ShipIt</text>
+    <text x="16" y="78" fill="#E6EDF3" font-family="'SF Mono', ui-monospace, Menlo, Monaco, monospace" font-size="12.5" font-weight="600">chrome_crashpad_handler</text>
+    <text x="16" y="99" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">Updater &amp; crash telemetry</text>
+  </g>
+
+  <!-- MIDDLE COLUMN: Layer 2 (Top) + Layer 3 (Bottom) -->
+  <g transform="translate(288, 56)">
+    <rect x="0" y="0" width="296" height="106" rx="12" fill="#161B22" stroke="#06B6D4" stroke-opacity="0.6" stroke-width="1.3"/>
+    <rect x="14" y="14" width="68" height="22" rx="6" fill="#164E63"/>
+    <text x="48" y="29" text-anchor="middle" fill="#67E8F9" font-family="'SF Mono', ui-monospace, Menlo, Monaco, monospace" font-size="11" font-weight="700">LAYER 2</text>
+    <text x="92" y="30" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="600">Env Proxy Pin</text>
+    <text x="16" y="60" fill="#E6EDF3" font-family="'SF Mono', ui-monospace, Menlo, Monaco, monospace" font-size="12.5">~/.claude/settings.json</text>
+    <text x="16" y="80" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, monospace" font-size="11.5">HTTP(S)_PROXY -&gt; 127.0.0.1:17896</text>
+    <text x="16" y="96" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, monospace" font-size="11">NO_PROXY: localhost,127.0.0.1,::1</text>
+  </g>
+
+  <g transform="translate(288, 182)">
+    <rect x="0" y="0" width="296" height="132" rx="12" fill="#161B22" stroke="#F59E0B" stroke-opacity="0.6" stroke-width="1.3"/>
+    <rect x="14" y="14" width="68" height="22" rx="6" fill="#78350F"/>
+    <text x="48" y="29" text-anchor="middle" fill="#FCD34D" font-family="'SF Mono', ui-monospace, Menlo, Monaco, monospace" font-size="11" font-weight="700">LAYER 3</text>
+    <text x="92" y="30" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="600">LuLu v4.6+ Passive</text>
+    <text x="16" y="58" fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, monospace" font-size="11.8">3 Signed IDs -&gt; Allow 127.0.0.1:17896</text>
+    <text x="16" y="78" fill="#FB7185" font-family="'SF Mono', ui-monospace, Menlo, Monaco, monospace" font-size="11.8">2 Helpers + 2 Dirs -&gt; Block *:*</text>
+    <text x="16" y="100" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, monospace" font-size="11">allowLocalHost=false · useAllowList=false</text>
+    <text x="16" y="118" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, monospace" font-size="11">Team ID: Q6L2SF6YDW (codesign)</text>
+  </g>
+
+  <!-- RIGHT COLUMN: Layer 1 Clash Party Listener + Fallback Group -->
+  <g transform="translate(632, 56)">
+    <rect x="0" y="0" width="300" height="122" rx="12" fill="#161B22" stroke="#34D399" stroke-opacity="0.65" stroke-width="1.4"/>
+    <rect x="14" y="14" width="68" height="22" rx="6" fill="#064E3B"/>
+    <text x="48" y="29" text-anchor="middle" fill="#6EE7B7" font-family="'SF Mono', ui-monospace, Menlo, Monaco, monospace" font-size="11" font-weight="700">LAYER 1</text>
+    <text x="92" y="30" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="600">Clash Party Listener</text>
+    <text x="16" y="60" fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, monospace" font-size="13" font-weight="600">127.0.0.1:17896 (mixed)</text>
+    <text x="16" y="82" fill="#E6EDF3" font-family="'SF Mono', ui-monospace, Menlo, Monaco, monospace" font-size="11.5">udp: false · QUIC UDP/443 REJECT</text>
+    <text x="16" y="102" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, monospace" font-size="11">Immune to Global / Direct mode switch</text>
+  </g>
+
+  <g transform="translate(632, 204)">
+    <rect x="0" y="0" width="300" height="110" rx="12" fill="#161B22" stroke="#34D399" stroke-opacity="0.5" stroke-width="1.3"/>
+    <text x="16" y="28" fill="#6EE7B7" font-family="'SF Mono', ui-monospace, Menlo, Monaco, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">FAIL-CLOSED FALLBACK GROUP</text>
+    <text x="16" y="55" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600">1. Clean Residential Nodes</text>
+    <text x="16" y="80" fill="#FB7185" font-family="'SF Mono', ui-monospace, Menlo, Monaco, monospace" font-size="13" font-weight="700">2. REJECT  (never DIRECT)</text>
+    <text x="16" y="99" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, monospace" font-size="11">empty-fallback: REJECT</text>
+  </g>
+
+  <!-- BOTTOM BAR: Layer 4 Verification & Read-Only Audit -->
+  <g transform="translate(28, 342)">
+    <rect x="0" y="0" width="904" height="72" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1.3"/>
+    <rect x="16" y="15" width="68" height="22" rx="6" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1"/>
+    <text x="50" y="30" text-anchor="middle" fill="#BAE6FD" font-family="'SF Mono', ui-monospace, Menlo, Monaco, monospace" font-size="11" font-weight="700">LAYER 4</text>
+    <text x="98" y="31" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="600">Fail-Closed Verification &amp; Read-Only Audit</text>
+    <text x="16" y="55" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, monospace" font-size="11.8">audit_claude_ip.sh (NSKeyedArchiver decode · curl -q --noproxy '' · zero secret leak)  +  ip.net.coffee/claude/</text>
+  </g>
+
+  <!-- CONNECTORS -->
+  <!-- Apps -> Layer 2 -->
+  <path d="M 240 100 L 284 100" fill="none" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrowCyanD)"/>
+  <!-- Apps -> Layer 3 -->
+  <path d="M 240 144 L 264 144 L 264 222 L 284 222" fill="none" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrowCyanD)"/>
+  <!-- Blocked Helpers -> Layer 3 (Block) -->
+  <path d="M 240 264 L 284 264" fill="none" stroke="#FB7185" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrowRoseD)"/>
+  <!-- Layer 2 -> Layer 1 -->
+  <path d="M 584 100 L 628 100" fill="none" stroke="#34D399" stroke-width="1.8" marker-end="url(#arrowGreenD)"/>
+  <!-- Layer 3 -> Layer 1 -->
+  <path d="M 584 222 L 608 222 L 608 136 L 628 136" fill="none" stroke="#34D399" stroke-width="1.8" marker-end="url(#arrowGreenD)"/>
+  <!-- Layer 1 -> Fallback Group -->
+  <path d="M 782 178 L 782 200" fill="none" stroke="#34D399" stroke-width="1.8" marker-end="url(#arrowGreenD)"/>
+  <!-- Layer 4 dashed verification arrows -->
+  <line x1="436" y1="342" x2="436" y2="318" stroke="#8B949E" stroke-width="1.3" stroke-dasharray="3 3"/>
+  <line x1="782" y1="342" x2="782" y2="318" stroke="#8B949E" stroke-width="1.3" stroke-dasharray="3 3"/>
+</svg>
